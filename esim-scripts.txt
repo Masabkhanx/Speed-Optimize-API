@@ -1,0 +1,33 @@
+
+ALTER TABLE language_local
+ADD COLUMN `is_active_backend` BOOLEAN NOT NULL DEFAULT TRUE;
+
+ALTER TABLE language_local
+ADD COLUMN `is_active_frontend` BOOLEAN NOT NULL DEFAULT TRUE;
+
+ALTER TABLE language_local
+ADD COLUMN flag longtext NULL;
+
+CREATE TABLE `global_settings` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `options` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+CREATE TABLE `currencies` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `code` varchar(255) NOT NULL,
+  `sign` varchar(255) NOT NULL,
+  `is_active` BOOLEAN NOT NULL DEFAULT TRUE,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+ALTER TABLE `users`
+  ADD `otp` VARCHAR(255) NULL,
+  ADD `otp_expire` DATETIME NULL;
